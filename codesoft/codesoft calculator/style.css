@@ -1,0 +1,111 @@
+/*
+  Modern glassmorphism calculator stylesheet
+  Built for a beginner-friendly college project
+*/
+
+/* Global reset and base font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  /* Soft pastel gradient background */
+  background: linear-gradient(135deg, #e0eaff, #f3f6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.calculator {
+  /* Glassmorphism container */
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 1.2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  width: 360px;
+  max-width: 100%;
+  padding: 1.5rem;
+}
+
+#display {
+  width: 100%;
+  height: 3.5rem;
+  font-size: 2rem;
+  text-align: right;
+  padding: 0.5rem 0.8rem;
+  border: none;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.buttons {
+  display: grid;
+  /* 4 columns for numbers & operators, extra row for equals */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+button.btn {
+  font-size: 1.2rem;
+  padding: 0.9rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+button.btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+button.btn:active {
+  transform: scale(0.96);
+}
+
+/* Operator specific styling */
+button.operator {
+  background: #6772e5;
+  color: #fff;
+}
+
+button.operator:hover {
+  background: #5561c6;
+}
+
+/* Equal button stands out */
+button.equal {
+  grid-column: span 4;
+  background: #34c759;
+  color: #fff;
+  font-weight: 600;
+}
+
+button.equal:hover {
+  background: #28a745;
+}
+
+/* Mobile tweaks */
+@media (max-width: 420px) {
+  .calculator {
+    padding: 1rem;
+  }
+  #display {
+    height: 3rem;
+    font-size: 1.6rem;
+  }
+  button.btn {
+    font-size: 1rem;
+    padding: 0.7rem;
+  }
+}
